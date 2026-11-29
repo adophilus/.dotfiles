@@ -23,6 +23,29 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
+  # Windows / HP firmware keep moving Windows Boot Manager to the front of the
+  # firmware BootOrder. Put Linux Boot Manager (systemd-boot) back first on
+  # every NixOS boot.
+  systemd.services.efi-linux-first = {
+    description = "Put Linux Boot Manager first in the firmware BootOrder";
+    wantedBy = [ "multi-user.target" ];
+    serviceConfig.Type = "oneshot";
+    path = [ pkgs.efibootmgr ];
+    script = ''
+      current=$(efibootmgr | sed -n 's/^BootOrder: //p')
+      linux=$(efibootmgr | sed -n 's/^Boot\([0-9A-F]\{4\}\)\*\? Linux Boot Manager.*/\1/p' | head -n1)
+
+      # No Linux entry: nothing to fix
+      [ -n "$linux" ] || exit 0
+
+      rest=$(echo "$current" | tr ',' '\n' | grep -vx "$linux" | paste -sd,)
+      new="$linux''${rest:+,$rest}"
+
+      # Only write NVRAM when the order actually changes
+      [ "$new" = "$current" ] || efibootmgr --bootorder "$new"
+    '';
+  };
+
   # Power management
   services.system76-scheduler.settings.cfsProfiles.enable = true; # Better scheduling for CPU cycles - thanks System76!!!
   services.thermald.enable = true; # Enable thermald, the temperature management daemon. (only necessary if on Intel CPUs)

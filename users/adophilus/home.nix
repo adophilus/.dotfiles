@@ -11,6 +11,7 @@
   floci-pkg,
   ytd-pkg,
   lark-pkg,
+  phonecam-pkg,
   open-design-pkg,
   modules,
   homeDirectory ? "/home/adophilus",
@@ -237,6 +238,7 @@ in
 
       # Custom — built per-host in flake.nix
       ytd-pkg
+      phonecam-pkg
       with-secrets
 
       # (pkgs.callPackage ../../pkgs/keybr-tui/default.nix { })

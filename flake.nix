@@ -104,6 +104,7 @@
       # Built from pkgs-unstable so its `feishu` base + buildInputs resolve
       # consistently (feishu is not in stable nixpkgs at this version).
       lark-pkg = pkgs-unstable.callPackage ./pkgs/lark/default.nix { };
+      phonecam-pkg = pkgs.callPackage ./pkgs/phonecam/default.nix { };
 
       # Open Design daemon (from the upstream flake, builds from source)
       open-design-pkg = inputs.open-design.packages.${system}.default;
@@ -170,6 +171,7 @@
                   sops-nix
                   ytd-pkg
                   lark-pkg
+                  phonecam-pkg
                   open-design-pkg
                   pkgs-deprecated
                   pkgs-unstable
@@ -227,6 +229,14 @@
                   config.allowUnfree = true;
                 }).callPackage
                   ./pkgs/ytd/default.nix
+                  { };
+              # same deal for phonecam — its scrcpy/adb runtimeInputs are arch-specific
+              phonecam-pkg =
+                (import nixpkgs {
+                  system = "x86_64-darwin";
+                  config.allowUnfree = true;
+                }).callPackage
+                  ./pkgs/phonecam/default.nix
                   { };
               pkgs-deprecated = import nixpkgs-deprecated {
                 system = "x86_64-darwin";

@@ -208,6 +208,13 @@
     taps = [
       "nikitabobko/homebrew-tap" # aerospace tiling WM
     ];
+    # Mac App Store apps via mas — Xcode for Project Dawn's Accessibility
+    # Inspector (no cask exists; Apple only distributes via the App Store).
+    # NOTE: sign into the App Store app once by hand first — mas cannot
+    # authenticate on modern macOS (signin flow removed). Then rebuild.
+    masApps = {
+      Xcode = 497799835;
+    };
     # GUI apps (.app bundles)
     casks = [
       "legcord"
@@ -280,11 +287,13 @@
   # The proxy is therefore set in the browser's own connection settings
   # (UI), which is the authoritative store the browser re-applies itself.
 
-  # Dock — hidden for good; apps launch via Raycast instead. autohide alone
-  # still reveals on edge-hover; the huge delay (seconds before reveal)
-  # makes that effectively never happen.
-  system.defaults.dock.autohide = true;
-  system.defaults.dock.autohide-delay = 1000.0;
+  # Dock — Project Dawn requires a visible Dock during recordings (AutoQC
+  # checks it in the recording telemetry): left edge, no auto-hide, app
+  # indicators on. Reverses the old "hidden for good" setup; Raycast still
+  # owns ⌘+Space so launching is unchanged — the Dock is just visible now.
+  system.defaults.dock.autohide = false;
+  system.defaults.dock.orientation = "left";
+  system.defaults.dock.show-process-indicators = true;
 
   # Free up ⌘+Space from Spotlight so Raycast can take it (Raycast's own
   # hotkey is set inside the app, Preferences > General — not nix-managed).

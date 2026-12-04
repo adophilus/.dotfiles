@@ -2,6 +2,7 @@
 
 {
   home.file.".pi/pi-pop.json".source = ../../../home/.pi/pi-pop.json;
+  home.file.".pi/web-search.json".source = ../../../home/.pi/web-search.json;
   home.file.".pi/agent/settings.json".source = ../../../home/.pi/agent/settings.json;
   home.file.".pi/agent/extensions/pi-transcript-window/config.json".source =
     ../../../home/.pi/agent/extensions/pi-transcript-window/config.json;

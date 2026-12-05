@@ -70,6 +70,12 @@ in
       # zen-sessions.jsonlz4). Omit pinsForceAction to keep existing pins
       # as normal tabs; set to "remove" to delete undeclared pins.
       pins = {
+        "Gmail" = {
+          id = "c174dca4-e48c-43f2-a7ec-09cfc34c566b";
+          url = "https://mail.google.com";
+          position = 100;
+          isEssential = true;
+        };
         "Google Keep" = {
           id = "042a8703-5c61-43c8-bf02-383ba6621084";
           url = "https://keep.google.com";

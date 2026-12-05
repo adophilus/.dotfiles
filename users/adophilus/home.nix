@@ -580,6 +580,23 @@ in
       source = ../../home/.config/wireguard/vps.conf;
     };
 
+    # Raycast script command — launches Thunderbird's anon profile (user2).
+    # writeShellScript so the store path is executable (Raycast refuses
+    # non-exec scripts; plain home.file sources come out read-only).
+    # One-time manual step: add ~/.config/raycast/script-commands as a
+    # Script Command directory in Raycast settings (not nix-manageable).
+    ".config/raycast/script-commands/tb-anon.sh" = lib.mkIf pkgs.stdenv.isDarwin {
+      source = pkgs.writeShellScript "tb-anon.sh" ''
+        # @raycast.schemaVersion 1
+        # @raycast.title TB Anon
+        # @raycast.mode silent
+        # @raycast.icon 🧅
+        # @raycast.packageName Thunderbird
+        # nohup+&: detach so Raycast doesn't wait for Thunderbird to exit
+        nohup /Applications/Thunderbird.app/Contents/MacOS/thunderbird -P user2 >/dev/null 2>&1 &
+      '';
+    };
+
     # Scripts
     # ".local/bin/ytd" = {
     #   source = ../../.local/bin/ytd;
@@ -679,6 +696,9 @@ in
     # (with-secrets is a bash script, so no recursion — exec opencode finds
     # the real binary on PATH, bypassing this fish alias.)
     shellAliases.opencode = "with-secrets opencode";
+    # Thunderbird profiles: bare launch (or Raycast "Thunderbird") = default
+    # = real mail; tb-anon = user2 (the Tor'd profile).
+    shellAliases.tb-anon = "/Applications/Thunderbird.app/Contents/MacOS/thunderbird -P user2";
   };
 
   # ── Desktop entries ───────────────────────────────────────────────────

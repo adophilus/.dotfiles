@@ -190,10 +190,16 @@
       cp -r ${./tap/homebrew-penpot} "$out"
     '';
 
+    # Pinned Figma — see tap/homebrew-figma/Casks/figma.rb for why 126.11+
+    # (Electron 44) is unusable on this Mac and why it must stay frozen.
+    taps."adophilus/homebrew-figma" = pkgs.runCommand "homebrew-figma" { } ''
+      cp -r ${./tap/homebrew-figma} "$out"
+    '';
+
     # Homebrew 4.6+ tap trust: non-official taps need explicit trust before
     # their casks install. nix-homebrew runs `brew trust` at activation.
     # (Trust entries are NOT auto-removed — `brew untrust` to undo by hand.)
-    trust.taps = [ "adophilus/penpot" ];
+    trust.taps = [ "adophilus/penpot" "adophilus/figma" ];
   };
 
   # Homebrew cask/brew management — driven by the brew binary nix-homebrew
@@ -213,7 +219,11 @@
       "legcord"
       "whatsapp"
       "telegram" # native Swift client (not telegram-desktop, the Qt one)
-      "figma"
+      # NOT upstream "figma" — pinned fork of the cask in our personal tap.
+      # 126.11+ (Electron 44/Chromium 152) can't create WebGL contexts on
+      # this Iris Pro/OCLP Mac; 126.10.13 (Electron 43) is the last good one.
+      # The in-app updater is frozen via DisableUpdater below.
+      "adophilus/figma/figma"
       # penpot — no cask upstream (unofficial Electron wrapper, Linux-only in
       # nixpkgs); self-hosted cask from the personal tap (nix-homebrew.taps)
       "adophilus/penpot/penpot"
@@ -306,6 +316,11 @@
       };
     };
   };
+
+  # Freeze Figma's in-app updater, or it silently reinstalls the Electron-44
+  # generation that breaks WebGL on this machine (see tap/homebrew-figma).
+  # Official key: help.figma.com article 17719332934167.
+  system.defaults.CustomUserPreferences."com.figma.Desktop".DisableUpdater = true;
 
   # TODO (curate on the Mac): system.defaults.* (finder), more casks.
 }

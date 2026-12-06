@@ -1,6 +1,15 @@
 {
   "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/specification/main/schemas/mcp-server-config.schema.json",
   "mcpServers": {
+    "chrome-devtools": {
+      "type": "stdio",
+      "command": "chrome-devtools-mcp"
+    },
+    "browse": {
+      "type": "stdio",
+      "command": "browse",
+      "args": ["mcp"]
+    },
     "zai-mcp-server": {
       "type": "stdio",
       "command": "pnpx",

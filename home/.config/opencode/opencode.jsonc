@@ -9,6 +9,11 @@
 	"lsp": false,
 	"permission": "allow",
 	"mcp": {
+		"browse": {
+			"type": "local",
+			"command": ["browse", "mcp"],
+			"enabled": true
+		},
 		"zai-mcp-server": {
 			"type": "local",
 			"command": [

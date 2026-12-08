@@ -243,6 +243,7 @@
       # private browsing
       "tor-browser"
       "mullvad-browser"
+      "mullvadvpn" # Mullvad VPN app (VPN, unrelated to mullvad-browser)
       # crypto
       "monero-wallet"
       "electrum"

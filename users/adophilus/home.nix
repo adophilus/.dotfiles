@@ -404,6 +404,9 @@ in
         google-chrome
         mullvad-browser
 
+        # Messaging
+        telegram-desktop
+
         # Password management
         gopass
         gopass-jsonapi

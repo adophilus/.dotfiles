@@ -140,11 +140,17 @@
         ${pkgs.mysql84}/bin/mysqld --initialize-insecure --datadir="$dataDir" \
           >/Users/adophilus/.local/share/mysql-init.log 2>&1
       fi
-      exec ${pkgs.mysql84}/bin/mysqld --datadir="$dataDir"
+      exec ${pkgs.mysql84}/bin/mysqld --datadir="$dataDir" --socket=/tmp/mysql.sock
     '';
     serviceConfig = {
       RunAtLoad = true;
       KeepAlive.SuccessfulExit = false;
+      # nixpkgs' compiled-in default socket is the Linux path /run/mysqld
+      # (its parent dir doesn't exist on macOS → instant crash-loop); pin to
+      # the macOS-conventional /tmp/mysql.sock. Client must match:
+      # mysql -uroot -S /tmp/mysql.sock (or export MYSQL_UNIX_PORT). stderr
+      # lands in mysql.err.log — this build writes no <host>.err in datadir.
+      StandardErrorPath = "/Users/adophilus/.local/share/mysql.err.log";
     };
   };
 

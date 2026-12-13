@@ -625,6 +625,10 @@ in
     # PLAYWRIGHT_HOST_PLATFORM_OVERRIDE = "ubuntu-24.04";
     # STARSHIP_CONFIG is set in config/programs/starship/default.nix
     PNPM_HOME = "${config.home.homeDirectory}/.local/share/pnpm";
+    # nadir's mysql server (launchd agent) listens on /tmp/mysql.sock; the
+    # nixpkgs client's compiled-in default is the Linux path /run/mysqld.
+    # Inert on zenith (no mysql client installed).
+    MYSQL_UNIX_PORT = "/tmp/mysql.sock";
   };
 
   # Shell-agnostic PATH entries (bash/zsh/fish all source these via HM).

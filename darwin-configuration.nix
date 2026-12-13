@@ -82,6 +82,8 @@
   environment.systemPackages = with pkgs; [
     wireguard-tools
     wireguard-go
+    # mysql client CLI (server runs via launchd.user.agents.mysql below)
+    mysql84
   ];
 
   # WireGuard tunnel at boot. macOS-native equivalent of the systemd unit the

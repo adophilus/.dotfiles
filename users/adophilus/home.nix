@@ -402,7 +402,7 @@ in
         tor-browser
         # firefox  # removed — using zen
         google-chrome
-        # mullvad-browser  # commented — using zen
+        mullvad-browser
 
         # Password management
         gopass

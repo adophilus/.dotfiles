@@ -124,6 +124,28 @@
     };
   };
 
+  # MySQL — hand-rolled stand-in for NixOS's services.mysql: nix-darwin has no
+  # mysql module, so this is a launchd user agent (starts at login, KeepAlive
+  # resurrects on crash; clean stop stays stopped — same as the daemons above)
+  # with first-run data-dir init inline, mirroring brew's plist wrapper.
+  # pkgs.mysql has no alias on x86_64-darwin (26.05) — mysql84 is the LTS that
+  # evaluates. Root is passwordless (`mysql -uroot`); socket /tmp/mysql.sock.
+  launchd.user.agents.mysql = {
+    command = pkgs.writeShellScript "mysql-agent" ''
+      dataDir="/Users/adophilus/.local/share/mysql"
+      # first run: initialize (passwordless root); stderr kept for debugging
+      if [ ! -d "$dataDir/mysql" ]; then
+        ${pkgs.mysql84}/bin/mysqld --initialize-insecure --datadir="$dataDir" \
+          >/Users/adophilus/.local/share/mysql-init.log 2>&1
+      fi
+      exec ${pkgs.mysql84}/bin/mysqld --datadir="$dataDir"
+    '';
+    serviceConfig = {
+      RunAtLoad = true;
+      KeepAlive.SuccessfulExit = false;
+    };
+  };
+
   # Postgres — mirror of zenith's (configuration.nix); keep the two in step.
   # nix-darwin's module differs: it's a launchd user agent running as
   # adophilus (no postgres OS user, so no `sudo -u postgres`), and it doesn't

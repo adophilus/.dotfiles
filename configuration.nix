@@ -685,6 +685,16 @@
     '';
   };
 
+  # MySQL — zenith's side of the nadir mirror. darwin-configuration.nix:129
+  # hand-rolls a launchd agent because nix-darwin has no services.mysql;
+  # Linux gets the real module (systemd unit, datadir init, client on PATH).
+  # Pinned to the same mysql84 LTS as nadir. Root uses auth_socket by
+  # default: connect with `sudo mysql` (OS root == mysql root via socket).
+  services.mysql = {
+    enable = true;
+    package = pkgs.mysql84;
+  };
+
   # Tor client. SOCKS proxy on 127.0.0.1:9050 comes with client.enable
   # (module default SocksPort) — curl --socks5-hostname, etc.
   # DNS-over-Tor deliberately OFF: port 53 belongs to resolved's stub

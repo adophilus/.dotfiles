@@ -630,8 +630,9 @@ in
     PNPM_HOME = "${config.home.homeDirectory}/.local/share/pnpm";
     # nadir's mysql server (launchd agent) listens on /tmp/mysql.sock; the
     # nixpkgs client's compiled-in default is the Linux path /run/mysqld.
-    # Inert on zenith (no mysql client installed).
-    MYSQL_UNIX_PORT = "/tmp/mysql.sock";
+    # darwin-only: zenith now runs services.mysql (client on PATH, socket
+    # at /run/mysqld) — this var would misdirect its client to /tmp.
+    MYSQL_UNIX_PORT = lib.mkIf pkgs.stdenv.isDarwin "/tmp/mysql.sock";
   };
 
   # Shell-agnostic PATH entries (bash/zsh/fish all source these via HM).

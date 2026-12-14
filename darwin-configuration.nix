@@ -82,6 +82,8 @@
   environment.systemPackages = with pkgs; [
     wireguard-tools
     wireguard-go
+    # mysql client CLI (server runs via launchd.user.agents.mysql below)
+    mysql84
   ];
 
   # WireGuard tunnel at boot. macOS-native equivalent of the systemd unit the
@@ -121,6 +123,34 @@
       UserName = "adophilus";
       RunAtLoad = true;
       KeepAlive.SuccessfulExit = false;
+    };
+  };
+
+  # MySQL — hand-rolled stand-in for NixOS's services.mysql: nix-darwin has no
+  # mysql module, so this is a launchd user agent (starts at login, KeepAlive
+  # resurrects on crash; clean stop stays stopped — same as the daemons above)
+  # with first-run data-dir init inline, mirroring brew's plist wrapper.
+  # pkgs.mysql has no alias on x86_64-darwin (26.05) — mysql84 is the LTS that
+  # evaluates. Root is passwordless (`mysql -uroot`); socket /tmp/mysql.sock.
+  launchd.user.agents.mysql = {
+    command = pkgs.writeShellScript "mysql-agent" ''
+      dataDir="/Users/adophilus/.local/share/mysql"
+      # first run: initialize (passwordless root); stderr kept for debugging
+      if [ ! -d "$dataDir/mysql" ]; then
+        ${pkgs.mysql84}/bin/mysqld --initialize-insecure --datadir="$dataDir" \
+          >/Users/adophilus/.local/share/mysql-init.log 2>&1
+      fi
+      exec ${pkgs.mysql84}/bin/mysqld --datadir="$dataDir" --socket=/tmp/mysql.sock
+    '';
+    serviceConfig = {
+      RunAtLoad = true;
+      KeepAlive.SuccessfulExit = false;
+      # nixpkgs' compiled-in default socket is the Linux path /run/mysqld
+      # (its parent dir doesn't exist on macOS → instant crash-loop); pin to
+      # the macOS-conventional /tmp/mysql.sock. Client must match:
+      # mysql -uroot -S /tmp/mysql.sock (or export MYSQL_UNIX_PORT). stderr
+      # lands in mysql.err.log — this build writes no <host>.err in datadir.
+      StandardErrorPath = "/Users/adophilus/.local/share/mysql.err.log";
     };
   };
 

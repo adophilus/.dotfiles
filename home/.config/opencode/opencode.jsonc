@@ -11,7 +11,10 @@
 	"mcp": {
 		"browse": {
 			"type": "local",
-			"command": ["browse", "mcp"],
+			"command": [
+				"browse",
+				"mcp"
+			],
 			"enabled": true
 		},
 		"zai-mcp-server": {

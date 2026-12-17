@@ -642,8 +642,6 @@
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICU9oLDteF2G2m8xcqsj3bF7hXcVSKA2kIXE34f0TeZL adophilus@zenith"
       # vps (root@contabo) — reaches zenith over the wireguard tunnel
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICktWflForgyrcGSLVtaUTfNOyHcSKCT0TdDPew8wMHu root@contabo"
-      # temporary (Justice's mac)
-      "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCtoT2Z6UQ0yK74LABIP+/As5QtQfbv/mVyFedHS67WjLiiw6Cu785gk6osPzbFJMUM/BlTeb3FE2DvwZQUMQG/tpsxFFRDcawmWxL/UqeY7MiH+ldb+FA6+2nFot98tnKWao297gRH72/MfdVROES2HLkh2JYq+8KbA7O6SO42GmPgEwEZiui+i+OVbryUh34SliNCDeHg4kbZ01lOyGt39joiPPBlJJWK1OTjIpnrQQP82o36QBigRzW5SzLQl7NTTLhLn8ndEcLq3kFbveylF3u+BJrxy7TvpZbKobT1MSsKWyp3urPpI5GMPmY3xGtSLKUtheaRHpnjoBMLdlSoUmZeEjN371TPHgQ0omaUxEvfxndnTKMRKYN2HTXNSySjKtv1luTWImvtKFBkrg5qrV0rvT5gI8N12KKiFTiBfB45qGsFNCcX5Wzef0A+uMkV2crotyS8p15dKPRzWyBklfMJUL3BvRFxd46u1knFyw4xN+MlXbjZAjgRMUCy5ENaUry0JRog29cVvjzFdgPOaYJ8H/kshQ7m/aKoa59TJLLcjmq8A21MXeLyJlRqnNIUnat4LTd8ei3D87RlL+RVbPz8QZRT5uCeY7H2gqAhKfLkRnecgm7mVS87msP6pD7t0CpogU66LYCXHdJArPnExS0cweJ1BhGigQ2AnDqNNQ== gate84limited@Dornubaris-MacBook-Air.local"
     ];
   };
 

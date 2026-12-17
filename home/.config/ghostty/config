@@ -9,7 +9,7 @@ font-family = ProFont IIx Nerd Font Mono
 font-family-bold = ProFont IIx Nerd Font Mono
 font-family-italic = ProFont IIx Nerd Font Mono
 font-family-bold-italic = ProFont IIx Nerd Font Mono
-font-size = 12
+font-size = 8
 
 # ── Theme ──
 # Pinned — use light:charcoal-light,dark:charcoal if OS-following is wanted again.

@@ -677,23 +677,8 @@ in
   # Zen Browser config lives in config/programs/zen-browser/default.nix
   # (single source for both hosts; previously duplicated here).
 
-  # ── Git ───────────────────────────────────────────────────────────────
-  programs.git = {
-    enable = true;
-    settings = {
-      # diffnav for `git diff` (README: git config --global pager.diff diffnav);
-      # delta is only a diffnav dependency (exec'd from PATH), not wired into git
-      pager.diff = "diffnav";
-      # delta reads its settings from gitconfig [delta] even when exec'd by
-      # diffnav; 0.12.0 passes no --line-numbers flag of its own
-      delta."line-numbers" = true;
-      user = {
-        name = "Adophilus";
-        email = "uchenna19of@gmail.com";
-      };
-    };
-    package = pkgs-unstable.git;
-  };
+  # Git config lives in config/programs/git/default.nix (single source for
+  # both hosts; previously duplicated here).
 
   # ── Fish shell ────────────────────────────────────────────────────────
   # Uses builtins.readFile so fish can freely write fish_variables at runtime.

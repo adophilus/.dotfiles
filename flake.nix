@@ -137,6 +137,7 @@
         "sioyek"
         "claude-code"
         "gpg"
+        "git"
         "orca"
         "rhystic-tracker"
       ];

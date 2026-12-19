@@ -469,8 +469,14 @@ set -g @tmux_power_right_x "#{?@battery_percentage,🔋 #{@battery_percentage},}
 # set -g @tmux_power_show_web_reachable true
 set -g @plugin 'tmux-plugins/tmux-resurrect'
 set -g @plugin 'tmux-plugins/tmux-continuum'
-set -g @continuum-restore 'on'
+# continuum's auto-restore is off: its "another tmux server" process-count
+# heuristic misfires while oh-my-tmux's config loads (transient tmux client
+# processes) and restore silently never fires after a reboot. restore is owned
+# by restore-on-start.sh below; continuum keeps doing the auto-SAVING.
+set -g @continuum-restore 'off'
 set -g @resurrect-strategy-nvim 'session'
+# restore last resurrect snapshot once per server start (see restore-on-start.sh)
+run -b 'bash ~/.config/tmux/restore-on-start.sh'
 
 set -g @tmux_power_left_arrow_icon     ''
 set -g @tmux_power_right_arrow_icon    ''

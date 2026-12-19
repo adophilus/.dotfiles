@@ -326,9 +326,9 @@
   # Dock — hidden for good; apps launch via Raycast instead. autohide alone
   # still reveals on edge-hover; the huge delay (seconds before reveal)
   # makes that effectively never happen.
-  # disabled 2026-12-05: dock back
-  # system.defaults.dock.autohide = true;
-  # system.defaults.dock.autohide-delay = 1000.0;
+  # re-enabled 2026-12-19: recording done, dock gone again
+  system.defaults.dock.autohide = true;
+  system.defaults.dock.autohide-delay = 1000.0;
 
   # Free up ⌘+Space from Spotlight so Raycast can take it (Raycast's own
   # hotkey is set inside the app, Preferences > General — not nix-managed).

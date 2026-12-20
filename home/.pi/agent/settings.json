@@ -4,7 +4,7 @@
 	"extensions": ["-builtin:mcp"],
 	"defaultProvider": "zai",
 	"defaultModel": "glm-5.3-flash",
-	"defaultThinkingLevel": "max",
+	"defaultThinkingLevel": "high",
 	"hideThinkingBlock": true,
 	"outputPad": 0,
 	"quietStartup": true,

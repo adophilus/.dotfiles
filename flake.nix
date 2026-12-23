@@ -105,6 +105,8 @@
       # consistently (feishu is not in stable nixpkgs at this version).
       lark-pkg = pkgs-unstable.callPackage ./pkgs/lark/default.nix { };
       phonecam-pkg = pkgs.callPackage ./pkgs/phonecam/default.nix { };
+      gitunia-pkg = pkgs.callPackage ./pkgs/gitunia/default.nix { };
+      arbora-pkg = pkgs.callPackage ./pkgs/arbora/default.nix { };
 
       # Open Design daemon (from the upstream flake, builds from source)
       open-design-pkg = inputs.open-design.packages.${system}.default;
@@ -174,6 +176,8 @@
                   lark-pkg
                   phonecam-pkg
                   open-design-pkg
+                  gitunia-pkg
+                  arbora-pkg
                   pkgs-deprecated
                   pkgs-unstable
                   ;
@@ -238,6 +242,14 @@
                   config.allowUnfree = true;
                 }).callPackage
                   ./pkgs/phonecam/default.nix
+                  { };
+              # arbora too — its darwin branch (dmg) must be built with darwin pkgs
+              arbora-pkg =
+                (import nixpkgs {
+                  system = "x86_64-darwin";
+                  config.allowUnfree = true;
+                }).callPackage
+                  ./pkgs/arbora/default.nix
                   { };
               pkgs-deprecated = import nixpkgs-deprecated {
                 system = "x86_64-darwin";

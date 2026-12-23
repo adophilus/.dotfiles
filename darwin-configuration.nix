@@ -27,6 +27,7 @@
         "discord"
         "legcord"
         "obsidian"
+        "arbora"
         "osu-lazar"
       ];
   };

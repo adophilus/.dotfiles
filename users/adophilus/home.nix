@@ -13,6 +13,10 @@
   lark-pkg,
   phonecam-pkg,
   open-design-pkg,
+  # zenith-only (upstream has no Intel-macOS release); ? null keeps nadir
+  # from having to pass it
+  gitunia-pkg ? null,
+  arbora-pkg ? null,
   modules,
   homeDirectory ? "/home/adophilus",
   ...
@@ -472,6 +476,8 @@ in
 
         # File manager
         yazi
+        # GUI dual-pane file manager (Tauri, prebuilt AppImage wrap)
+        arbora-pkg
 
         # Calculator
         libqalculate
@@ -487,6 +493,7 @@ in
         git-lfs
         gitui
         lazygit
+        gitunia-pkg # terminal git client (zenith only — no Intel-macOS release)
 
         # Launchers
         brightnessctl
@@ -581,6 +588,13 @@ in
     # system-level (networking.wireguard in configuration.nix).
     ".config/wireguard/vps.conf" = lib.mkIf pkgs.stdenv.isDarwin {
       source = ../../home/.config/wireguard/vps.conf;
+    };
+
+    # Arbora (GUI file manager) — symlink the .app from the store into
+    # ~/Applications so Spotlight/Launchpad see it. nadir-only: zenith's
+    # AppImage branch exposes a plain bin/arbora instead.
+    "Applications/Arbora.app" = lib.mkIf pkgs.stdenv.isDarwin {
+      source = "${arbora-pkg}/Applications/Arbora.app";
     };
 
     # Raycast script command — launches Thunderbird's anon profile (user2).

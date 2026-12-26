@@ -82,6 +82,14 @@ let
     fi
   '';
 
+  # docker: shim over podman (same as NixOS's virtualisation.podman.dockerCompat
+  # shim / the podman-docker package). Podman speaks the docker CLI surface
+  # itself — compose included, via `podman compose` → podman-compose. Added to
+  # packages only on darwin; zenith already gets a docker shim from dockerCompat.
+  docker = pkgs.writeShellScriptBin "docker" ''
+    exec podman "$@"
+  '';
+
   # with-secrets: run a command with the sops-decrypted .env loaded into its
   # environment. Secrets stay scoped to that one process — not leaked into
   # your interactive shell. Usage: with-secrets opencode   (or any command)
@@ -560,10 +568,35 @@ in
     ++ lib.optionals pkgs.stdenv.isDarwin (
       with pkgs-unstable;
       [
+        # Containers — docker shim over podman (see let-binding above)
+        docker
+
         # Foundry (forge/cast/anvil/chisel) — solidity dev toolchain for the
         # crypto-flashing investigation lab. 26.05 has 1.7.1 on x86_64-darwin;
         # note nadir's pkgs-unstable IS 26.05 (unstable dropped Intel Macs).
         foundry
+
+        # AyuGram — tdesktop fork (ghost mode, anti-recall; shows up as plain
+        # "Telegram Desktop" in Telegram's sessions list). Independent of the
+        # Swift `telegram` cask (different app, different sessions). 26.05 pin
+        # carries 6.7.8 (per-account ghost mode); upstream is already on 7.x —
+        # bump with the next nixpkgs pin update.
+        ayugram-desktop
+
+        # ayu <profile> — launch an isolated AyuGram instance. tdesktop proxy
+        # settings are per-INSTANCE (not per-account), so each -workdir below
+        # carries its own tdata (logins) AND its own proxy = one IP per login.
+        #   ayu          → shared default instance
+        #   ayu tobi     → ~/.local/share/ayugram/tobi
+        (writeShellScriptBin "ayu" ''
+          # ayu [profile] — isolated AyuGram instance: own sessions, own proxy
+          app="$(find -L "$HOME/Applications" /Applications -maxdepth 3 -name AyuGram.app 2>/dev/null | head -1)"
+          [ -z "$app" ] && { echo "AyuGram.app not found — is ayugram-desktop installed?" >&2; exit 1; }
+          if [ $# -eq 0 ]; then
+            exec "$app/Contents/MacOS/AyuGram"
+          fi
+          exec "$app/Contents/MacOS/AyuGram" -many -workdir "$HOME/.local/share/ayugram/$1"
+        '')
       ]
     );
 
@@ -611,6 +644,22 @@ in
         # @raycast.packageName Thunderbird
         # nohup+&: detach so Raycast doesn't wait for Thunderbird to exit
         nohup /Applications/Thunderbird.app/Contents/MacOS/thunderbird -P user2 >/dev/null 2>&1 &
+      '';
+    };
+
+    # Raycast script command — launches the AyuGram "tobi" profile (isolated
+    # tdata + proxied). Same detach pattern as tb-anon; find -L because HM
+    # apps live behind the ~/Applications/Home Manager Apps symlink.
+    ".config/raycast/script-commands/ayu-tobi.sh" = lib.mkIf pkgs.stdenv.isDarwin {
+      source = pkgs.writeShellScript "ayu-tobi.sh" ''
+        # @raycast.schemaVersion 1
+        # @raycast.title AyuGram Tobi
+        # @raycast.mode silent
+        # @raycast.icon 💬
+        # @raycast.packageName AyuGram
+        app="$(find -L "$HOME/Applications" /Applications -maxdepth 3 -name AyuGram.app 2>/dev/null | head -1)"
+        [ -z "$app" ] && exit 1
+        nohup "$app/Contents/MacOS/AyuGram" -many -workdir "$HOME/.local/share/ayugram/tobi" >/dev/null 2>&1 &
       '';
     };
 
